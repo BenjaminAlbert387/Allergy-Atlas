@@ -15,7 +15,9 @@ from datetime import datetime, timezone
 from html import unescape
 from urllib.parse import urlparse
 
-from allergens import ALLERGENS, detect_recipe
+from allergens import ALLERGENS, detect_recipe, line_names
+
+AIDX = {a: i for i, a in enumerate(ALLERGENS)}
 
 UA = "AllergenAtlasBot/0.1 (research prototype; contact: CHANGE-ME@example.com)"  # edit before crawling
 
@@ -63,6 +65,18 @@ Bibimbap; South Korea; bibimbap
 Jollof rice; Nigeria; jollof
 Goulash; Hungary; goulash
 Shepherd's pie; United Kingdom; shepherd'?s pie|cottage pie
+Pannukakku and kropsu; Finland; pannu ?kakku|kropsu|kropser|finnish (oven |baked )?pancake
+Pulla and nisu; Finland; \bpulla\b|\bnisu\b
+Finnish rye bread; Finland; limppa|ruisleipa|rieska|finnish (rye )?bread
+Finnish meatballs; Finland; finnish meatballs|lihapullat
+Finnish pea soup; Finland; hernekeitto|finnish.*pea soup
+Lohikeitto (salmon soup); Finland; lohikeitto|finnish.*salmon
+Karelian pies; Finland; karelian|karjalan
+Laatikko (Finnish casseroles); Finland; laatikko
+Glogi; Finland; \bglogi\b
+Finnish berry desserts; Finland; mustikka|kiisseli|vispipuuro|finnish.*(blueberry|lingonberry|cranberry)
+Rosolli; Finland; rosolli
+Other Finnish dishes; Finland; finn(ish|land)
 Eggplant parmesan; Italy; eggplant parm|aubergine parm
 Chicken or veal parmigiana; Italy; chicken parm|parmigiana
 Spaghetti and meatballs; Italy; spaghetti\W*(and|amp|n|with)?\W*meatballs
@@ -517,13 +531,15 @@ def category(title):
 
 
 NSO = "No single origin"
+IMPLIED = {"Fish and chips": ["Fish"]}  # only where the dish name itself guarantees the ingredient
 KEYS = ("title", "site", "url", "ingredients", "hits", "mask")
 
 
-def add(g, mask, make, size):
-    """Count a recipe in group g and keep a random reservoir of example recipes."""
+def add(g, mask, make, size, entry):
+    """Count a recipe in group g, list it as a source, and keep a random reservoir of examples with ingredients."""
     g["n"] += 1
     g["combos"][mask] += 1
+    g["src"].append(entry)
     if len(g["res"]) < size:
         g["res"].append(make())
     else:
@@ -545,48 +561,60 @@ def pick(res, cap):
     return out
 
 
-def build(src, out, min_n, cap, min_country, note, generic_cap=10, split_min=150):
+ID_RX = re.compile(r"^https://www\.food\.com/recipe/.*?-(\d+)$")
+
+
+def build(src, out, min_n, cap, min_country, note, generic_cap=6, split_min=150):
     random.seed(1)
-    new = lambda: {"n": 0, "combos": Counter(), "res": []}
-    dish_g, type_g, countries, seen = defaultdict(new), defaultdict(new), defaultdict(Counter), set()
+    new = lambda: {"n": 0, "combos": Counter(), "res": [], "src": []}
+    dish_g, type_g, countries, seen, uses_tpl = defaultdict(new), defaultdict(new), defaultdict(Counter), set(), False
     for line in open(src, encoding="utf-8"):
         r = json.loads(line)
         key = r.get("url") or r["title"]
         if key in seen or len(r["ingredients"]) < 3:
             continue
         seen.add(key)
-        r["title"] = unescape(r["title"])
+        title = r["title"] = unescape(r["title"])
+        m = match_dish(title)
         hits = detect_recipe(r["ingredients"])
-        r["hits"], r["mask"] = hits, sum(1 << i for i, a in enumerate(ALLERGENS) if a in hits)
+        for a in IMPLIED.get(m[0] if m else "", ()):  # the dish name guarantees it, even if the ingredient list omits it
+            hits.setdefault(a, "(implied by the recipe title)")
+        mask = sum(1 << i for i, a in enumerate(ALLERGENS) if a in hits)
         for c in r.get("cuisines", []):
-            countries[c][r["mask"]] += 1
-        make = lambda: {k: r[k] for k in KEYS}
-        m = match_dish(r["title"])
+            countries[c][mask] += 1
+        mid = ID_RX.match(r.get("url") or "")
+        ref = int(mid.group(1)) if mid else (r.get("url") or "")
+        uses_tpl = uses_tpl or bool(mid)
+        make = lambda: {"title": title, "u": ref, "ingredients": r["ingredients"], "hits": hits, "mask": mask,
+                        "lm": [sum(1 << AIDX[n] for n in line_names(l)) for l in r["ingredients"]]}
+        entry = [title, ref, mask]
         if m:
-            add(dish_g[m], r["mask"], make, cap * 4)
+            add(dish_g[m], mask, make, cap * 4, entry)
         else:
-            cu = r.get("cuisines", [])
-            add(type_g[(category(r["title"]), cu[0] if len(cu) == 1 else NSO)], r["mask"], make, generic_cap * 4)
-    # small (type, country) groups fold into (type, no single origin)
+            cat, cu = category(title), r.get("cuisines", [])
+            k = ("Other", NSO) if cat == "Other recipes" else (cat, cu[0] if len(cu) == 1 else NSO)
+            add(type_g[k], mask, make, generic_cap * 4, entry)
+    # small (type, country) groups fold into one "Mixed dishes (country)" group so every cuisine stays selectable
     for (cat, c), g in list(type_g.items()):
         if c != NSO and g["n"] < split_min:
-            t = type_g[(cat, NSO)]
-            t["n"] += g["n"]; t["combos"].update(g["combos"]); t["res"] = random.sample(t["res"] + g["res"], min(len(t["res"]) + len(g["res"]), generic_cap * 4))
+            t = type_g[("Mixed dishes", c)]
+            t["n"] += g["n"]; t["combos"].update(g["combos"]); t["src"].extend(g["src"])
+            t["res"] = random.sample(t["res"] + g["res"], min(len(t["res"]) + len(g["res"]), generic_cap * 4))
             del type_g[(cat, c)]
     groups = [(n, c, g, cap) for (n, c), g in dish_g.items()]
     groups += [(cat if c == NSO else f"{cat} ({c})", c, g, generic_cap) for (cat, c), g in type_g.items()]
-    dishes = [{"name": n, "country": c, "total": g["n"], "combos": sorted(g["combos"].items()), "recipes": pick(g["res"], k)}
+    dishes = [{"name": n, "country": c, "total": g["n"], "combos": sorted(g["combos"].items()), "recipes": pick(g["res"], k), "src": g["src"]}
               for n, c, g, k in sorted(groups, key=lambda x: x[0]) if g["n"] >= min_n]
-    for d in dishes:
-        d["recipes"] = [{k: r[k] for k in KEYS} for r in d["recipes"]]
     cs = [{"name": c, "combos": sorted(m.items())} for c, m in sorted(countries.items()) if sum(m.values()) >= min_country]
+    doc = {"generated": datetime.now(timezone.utc).isoformat(), "note": note, "allergens": ALLERGENS, "dishes": dishes, "countries": cs}
+    if uses_tpl:
+        doc["urlTemplate"] = "https://www.food.com/recipe/{slug}-{id}"
     with open(out, "w", encoding="utf-8") as f:
-        json.dump({"generated": datetime.now(timezone.utc).isoformat(), "note": note, "allergens": ALLERGENS,
-                   "dishes": dishes, "countries": cs}, f, ensure_ascii=False, separators=(",", ":"))
-    spec = sum(g["n"] for g in dish_g.values()); typed = sum(g["n"] for g in type_g.values())
-    other = sum(g["n"] for (cat, _), g in type_g.items() if cat == "Other recipes")
-    print(f"{len(seen)} recipes read: {spec} in {len(dish_g)} specific dishes, {typed - other} in dish types, {other} uncategorised; "
-          f"{len(dishes)} groups, {len(cs)} cuisines -> {out}")
+        json.dump(doc, f, ensure_ascii=False, separators=(",", ":"))
+    spec = sum(g["n"] for g in dish_g.values()); other = sum(g["n"] for (cat, _), g in type_g.items() if cat == "Other")
+    listed = sum(len(d["src"]) for d in dishes)
+    print(f"{len(seen)} recipes read: {spec} in specific dishes, {sum(g['n'] for g in type_g.values()) - other} in dish types, {other} in Other; "
+          f"{listed} listed with a source link; {len(dishes)} groups, {len(cs)} cuisines -> {out}")
 
 
 if __name__ == "__main__":
@@ -595,7 +623,7 @@ if __name__ == "__main__":
     c = sub.add_parser("crawl"); c.add_argument("sites"); c.add_argument("out"); c.add_argument("--per-site", type=int, default=200)
     v = sub.add_parser("from-csv"); v.add_argument("src"); v.add_argument("out")
     v.add_argument("--title", default="title"); v.add_argument("--ingredients", default="ingredients"); v.add_argument("--url", default="link"); v.add_argument("--tags", default="tags"); v.add_argument("--url-template", default="")
-    b = sub.add_parser("build"); b.add_argument("src"); b.add_argument("out"); b.add_argument("--min", type=int, default=3); b.add_argument("--cap", type=int, default=30); b.add_argument("--min-country", type=int, default=100); b.add_argument("--note", default=""); b.add_argument("--generic-cap", type=int, default=10); b.add_argument("--split-min", type=int, default=150)
+    b = sub.add_parser("build"); b.add_argument("src"); b.add_argument("out"); b.add_argument("--min", type=int, default=1); b.add_argument("--cap", type=int, default=12); b.add_argument("--min-country", type=int, default=100); b.add_argument("--note", default=""); b.add_argument("--generic-cap", type=int, default=6); b.add_argument("--split-min", type=int, default=150)
     a = ap.parse_args()
     if a.cmd == "crawl": crawl(a.sites, a.out, a.per_site)
     elif a.cmd == "from-csv": from_csv(a.src, a.out, a.title, a.ingredients, a.url, a.tags, a.url_template)
