@@ -1,25 +1,25 @@
 # 🥗 Allergy Atlas
 
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/FOOD-EXPLORATION-2D6A4F?style=for-the-badge](https://img.shields.io/badge/FOOD-EXPLORATION-2D6A4F?style=for-the-badge)" />
-&#x20; \<img src="[https://img.shields.io/badge/ALLERGEN-AWARENESS-DDA15E?style=for-the-badge](https://img.shields.io/badge/ALLERGEN-AWARENESS-DDA15E?style=for-the-badge)" />
-&#x20; \<img src="[https://img.shields.io/badge/POWERED_BY-PYTHON-3776AB?style=for-the-badge&logo=python&logoColor=white](https://img.shields.io/badge/POWERED_BY-PYTHON-3776AB?style=for-the-badge\&logo=python\&logoColor=white)" />
-\</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/FOOD-EXPLORATION-2D6A4F?style=for-the-badge" alt="Food Exploration" />
+  <img src="https://img.shields.io/badge/ALLERGEN-AWARENESS-DDA15E?style=for-the-badge" alt="Allergen Awareness" />
+  <img src="https://img.shields.io/badge/POWERED_BY-PYTHON-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Powered by Python" />
+</p>
 
-\<h3 align="center">Explore the world's cuisine. Discover what's inside.\</h3>
+<h3 align="center">Explore the world's cuisine. Discover what's inside.</h3>
 
-\<p align="center">
-&#x20; A data-driven platform exploring recipes, ingredients and food allergens across international cuisines.
-\</p>
+<p align="center">
+  A data-driven platform exploring recipes, ingredients and food allergens across international cuisines.
+</p>
 
-\<p align="center">
-&#x20; \<a href="[https://benjaminalbert387.github.io/allergy-atlas/](https://benjaminalbert387.github.io/allergy-atlas/)">
-&#x20;   \<img src="[https://img.shields.io/badge/🌍\_EXPLORE_ALLERGY_ATLAS-Visit_the_website-2D6A4F?style=for-the-badge](https://img.shields.io/badge/🌍_EXPLORE_ALLERGY_ATLAS-Visit_the_website-2D6A4F?style=for-the-badge)" />
-&#x20; \</a>
-&#x20; \<a href="[https://github.com/BenjaminAlbert387/allergy-atlas](https://github.com/BenjaminAlbert387/allergy-atlas)">
-&#x20;   \<img src="[https://img.shields.io/badge/⌘\_SOURCE_CODE-View_on_GitHub-343A40?style=for-the-badge](https://img.shields.io/badge/⌘_SOURCE_CODE-View_on_GitHub-343A40?style=for-the-badge)" />
-&#x20; \</a>
-\</p>
+<p align="center">
+  <a href="https://benjaminalbert387.github.io/allergy-atlas/">
+    <img src="https://img.shields.io/badge/🌍_EXPLORE_ALLERGY_ATLAS-Visit_the_website-2D6A4F?style=for-the-badge" alt="Explore Allergy Atlas" />
+  </a>
+  <a href="https://github.com/BenjaminAlbert387/allergy-atlas">
+    <img src="https://img.shields.io/badge/⌘_SOURCE_CODE-View_on_GitHub-343A40?style=for-the-badge" alt="Source Code" />
+  </a>
+</p>
 
 ---
 
@@ -35,38 +35,38 @@ Built with Python, JavaScript and a structured recipe dataset, the project combi
 
 ## ✨ What can you do?
 
-\<table>
-&#x20; \<tr>
-&#x20;   \<td width="50%">
-&#x20;     \<h3>🔎 Discover dishes\</h3>
-&#x20;     Explore dishes from different countries and culinary traditions.
-&#x20;   \</td>
-&#x20;   \<td width="50%">
-&#x20;     \<h3>🍽️ Browse recipes\</h3>
-&#x20;     Access the complete indexed recipe collection for each dish.
-&#x20;   \</td>
-&#x20; \</tr>
-&#x20; \<tr>
-&#x20;   \<td width="50%">
-&#x20;     \<h3>🧪 Identify allergens\</h3>
-&#x20;     Analyse recipe ingredients against 14 regulated allergen categories.
-&#x20;   \</td>
-&#x20;   \<td width="50%">
-&#x20;     \<h3>📊 Explore statistics\</h3>
-&#x20;     Investigate allergen frequencies and combinations across the dataset.
-&#x20;   \</td>
-&#x20; \</tr>
-&#x20; \<tr>
-&#x20;   \<td width="50%">
-&#x20;     \<h3>🎨 Explore by country\</h3>
-&#x20;     Discover country-specific cuisine and flag-inspired website themes.
-&#x20;   \</td>
-&#x20;   \<td width="50%">
-&#x20;     \<h3>🔗 Trace recipe sources\</h3>
-&#x20;     Retain original recipe titles, references and source URLs where available.
-&#x20;   \</td>
-&#x20; \</tr>
-\</table>
+<table>
+  <tr>
+    <td width="50%">
+      <h3>🔎 Discover dishes</h3>
+      Explore dishes from different countries and culinary traditions.
+    </td>
+    <td width="50%">
+      <h3>🍽️ Browse recipes</h3>
+      Access the complete indexed recipe collection for each dish.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <h3>🧪 Identify allergens</h3>
+      Analyse recipe ingredients against 14 regulated allergen categories.
+    </td>
+    <td width="50%">
+      <h3>📊 Explore statistics</h3>
+      Investigate allergen frequencies and combinations across the dataset.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <h3>🎨 Explore by country</h3>
+      Discover country-specific cuisine and flag-inspired website themes.
+    </td>
+    <td width="50%">
+      <h3>🔗 Trace recipe sources</h3>
+      Retain original recipe titles, references and source URLs where available.
+    </td>
+  </tr>
+</table>
 
 ---
 
@@ -74,22 +74,22 @@ Built with Python, JavaScript and a structured recipe dataset, the project combi
 
 Allergy Atlas uses a rule-based detection engine to identify the 14 UK/EU regulated food allergen categories.
 
-|     | Allergen                          | Example ingredients              |
-| :-: | --------------------------------- | -------------------------------- |
-|  🌿 | **Celery**                        | Celery, celeriac                 |
-|  🌾 | **Cereals containing gluten**     | Wheat, barley, rye               |
-|  🦐 | **Crustaceans**                   | Prawns, shrimp, crab             |
-|  🥚 | **Eggs**                          | Eggs, mayonnaise                 |
-|  🐟 | **Fish**                          | Salmon, tuna, cod                |
-|  🌱 | **Lupin**                         | Lupin, lupine, lupini            |
-|  🥛 | **Milk**                          | Butter, cheese, cream, whey      |
-|  🦪 | **Molluscs**                      | Mussels, oysters, squid          |
-|  🟡 | **Mustard**                       | Mustard, Dijon                   |
-|  🥜 | **Peanuts**                       | Peanuts, groundnuts              |
-|  ⚪  | **Sesame**                        | Sesame seeds, tahini             |
-|  🫘 | **Soya**                          | Tofu, miso, soybeans             |
-|  🍇 | **Sulphur dioxide and sulphites** | Wine, dried fruit, preservatives |
-|  🌰 | **Tree nuts**                     | Almonds, walnuts, cashews        |
+|     | Allergen | Example ingredients |
+|:---:|---|---|
+| 🌿 | **Celery** | Celery, celeriac |
+| 🌾 | **Cereals containing gluten** | Wheat, barley, rye |
+| 🦐 | **Crustaceans** | Prawns, shrimp, crab |
+| 🥚 | **Eggs** | Eggs, mayonnaise |
+| 🐟 | **Fish** | Salmon, tuna, cod |
+| 🌱 | **Lupin** | Lupin, lupine, lupini |
+| 🥛 | **Milk** | Butter, cheese, cream, whey |
+| 🦪 | **Molluscs** | Mussels, oysters, squid |
+| 🟡 | **Mustard** | Mustard, Dijon |
+| 🥜 | **Peanuts** | Peanuts, groundnuts |
+| ⚪ | **Sesame** | Sesame seeds, tahini |
+| 🫘 | **Soya** | Tofu, miso, soybeans |
+| 🍇 | **Sulphur dioxide and sulphites** | Wine, dried fruit, preservatives |
+| 🌰 | **Tree nuts** | Almonds, walnuts, cashews |
 
 ### How detection works
 
@@ -104,7 +104,7 @@ It also includes:
 - **Caching** – Reduces repeated processing of identical ingredient lines.
 - **Dish-based inference** – Certain allergens can be inferred from a dish name when they may be absent from the ingredient list.
 
-\<blockquote>   \<strong>Important:\</strong> Allergen detection is rule-based, not machine learning. It identifies potential allergens from available recipe information and cannot guarantee food safety. \</blockquote>
+> **Important:** Allergen detection is rule-based, not machine learning. It identifies potential allergens from available recipe information and cannot guarantee food safety.
 
 ---
 
@@ -112,7 +112,34 @@ It also includes:
 
 Allergy Atlas uses a Python pipeline to turn recipe information into a structured dataset for the website.
 
-\<pre>   RECIPE SOURCES          CSV DATASETS         │                      │         ▼                      ▼      WEB CRAWLER          CSV IMPORTER         │                      │         └──────────┬───────────┘                    ▼            RECIPE NORMALISATION                    │                    ▼            DUPLICATE HANDLING                    │                    ▼            ALLERGEN DETECTION                    │                    ▼           DISH CLASSIFICATION                    │                    ▼             DATASET BUILDER                    │                    ▼                data.json                    │                    ▼            ALLERGY ATLAS WEBSITE \</pre>
+```text
+RECIPE SOURCES          CSV DATASETS
+      │                      │
+      ▼                      ▼
+ WEB CRAWLER           CSV IMPORTER
+      │                      │
+      └──────────┬───────────┘
+                 ▼
+       RECIPE NORMALISATION
+                 │
+                 ▼
+        DUPLICATE HANDLING
+                 │
+                 ▼
+         ALLERGEN DETECTION
+                 │
+                 ▼
+         DISH CLASSIFICATION
+                 │
+                 ▼
+          DATASET BUILDER
+                 │
+                 ▼
+             data.json
+                 │
+                 ▼
+        ALLERGY ATLAS WEBSITE
+```
 
 ### 1. Collect
 
@@ -153,10 +180,10 @@ The pipeline:
 
 A key feature of the pipeline is the separation of the complete recipe index from detailed recipe records.
 
-| Dataset field | What it stores                                                                                                                 |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| `src`         | The complete list of accepted recipe source entries, including titles, references and allergen masks.                          |
-| `recipes`     | A smaller selection of detailed recipe records containing full available ingredient lists and ingredient-level allergen masks. |
+| Dataset field | What it stores |
+|---|---|
+| `src` | The complete list of accepted recipe source entries, including titles, references and allergen masks. |
+| `recipes` | A smaller selection of detailed recipe records containing full available ingredient lists and ingredient-level allergen masks. |
 
 The complete `src` index is not restricted by the detailed recipe sampling limits.
 
@@ -168,30 +195,37 @@ The pipeline exports the processed information into `data.json`.
 
 The dataset includes:
 
-| Field         | Description                                              |
-| ------------- | -------------------------------------------------------- |
-| `generated`   | Dataset generation timestamp                             |
-| `note`        | Optional dataset metadata                                |
-| `allergens`   | Supported allergen categories                            |
-| `dishes`      | Dish and food-category collections                       |
-| `countries`   | Country-level allergen-combination statistics            |
+| Field | Description |
+|---|---|
+| `generated` | Dataset generation timestamp |
+| `note` | Optional dataset metadata |
+| `allergens` | Supported allergen categories |
+| `dishes` | Dish and food-category collections |
+| `countries` | Country-level allergen-combination statistics |
 | `urlTemplate` | Optional template for reconstructing compact recipe URLs |
 
 ---
 
 ## 🛠️ Technology
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white](https://img.shields.io/badge/Python-3776AB?style=flat-square\&logo=python\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white](https://img.shields.io/badge/HTML5-E34F26?style=flat-square\&logo=html5\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white](https://img.shields.io/badge/CSS3-1572B6?style=flat-square\&logo=css3\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square\&logo=javascript\&logoColor=black)" />   \<img src="[https://img.shields.io/badge/JSON-000000?style=flat-square&logo=json&logoColor=white](https://img.shields.io/badge/JSON-000000?style=flat-square\&logo=json\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/GitHub_Pages-222222?style=flat-square&logo=githubpages&logoColor=white](https://img.shields.io/badge/GitHub_Pages-222222?style=flat-square\&logo=githubpages\&logoColor=white)" /> \</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white" alt="HTML5" />
+  <img src="https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white" alt="CSS3" />
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript" />
+  <img src="https://img.shields.io/badge/JSON-000000?style=flat-square&logo=json&logoColor=white" alt="JSON" />
+  <img src="https://img.shields.io/badge/GitHub_Pages-222222?style=flat-square&logo=githubpages&logoColor=white" alt="GitHub Pages" />
+</p>
 
-| Technology              | Role                                        |
-| ----------------------- | ------------------------------------------- |
-| **Python 3.9+**         | Recipe collection and data processing       |
-| **Regular Expressions** | Ingredient matching and allergen detection  |
-| **HTML5**               | Application structure                       |
-| **CSS3**                | Styling and responsive layout               |
-| **JavaScript**          | Search, filtering and dataset interaction   |
-| **JSON / JSONL**        | Dataset storage and intermediate processing |
-| **GitHub Pages**        | Static website hosting                      |
+| Technology | Role |
+|---|---|
+| **Python 3.9+** | Recipe collection and data processing |
+| **Regular Expressions** | Ingredient matching and allergen detection |
+| **HTML5** | Application structure |
+| **CSS3** | Styling and responsive layout |
+| **JavaScript** | Search, filtering and dataset interaction |
+| **JSON / JSONL** | Dataset storage and intermediate processing |
+| **GitHub Pages** | Static website hosting |
 
 The Python pipeline uses the standard library and does not require third-party Python packages.
 
@@ -265,12 +299,12 @@ python pipeline.py from-csv recipes.csv recipes.jsonl
 
 Default column names:
 
-| Argument        | Default       |
-| --------------- | ------------- |
-| `--title`       | `title`       |
+| Argument | Default |
+|---|---|
+| `--title` | `title` |
 | `--ingredients` | `ingredients` |
-| `--url`         | `link`        |
-| `--tags`        | `tags`        |
+| `--url` | `link` |
+| `--tags` | `tags` |
 
 Custom column names:
 
@@ -297,14 +331,14 @@ python pipeline.py build recipes.jsonl data.json
 
 #### Configuration options
 
-| Argument        | Default | Description                                                             |
-| --------------- | ------: | ----------------------------------------------------------------------- |
-| `--min`         |     `1` | Minimum recipes required to retain a group                              |
-| `--cap`         |    `12` | Maximum detailed records per specific dish                              |
-| `--min-country` |   `100` | Minimum recipes required for a country-level statistics entry           |
-| `--generic-cap` |     `6` | Maximum detailed records per generic category                           |
-| `--split-min`   |   `150` | Minimum size for a country-specific generic category to remain separate |
-| `--note`        |   Empty | Optional dataset metadata                                               |
+| Argument | Default | Description |
+|---|---:|---|
+| `--min` | `1` | Minimum recipes required to retain a group |
+| `--cap` | `12` | Maximum detailed records per specific dish |
+| `--min-country` | `100` | Minimum recipes required for a country-level statistics entry |
+| `--generic-cap` | `6` | Maximum detailed records per generic category |
+| `--split-min` | `150` | Minimum size for a country-specific generic category to remain separate |
+| `--note` | Empty | Optional dataset metadata |
 
 For example:
 
@@ -346,26 +380,36 @@ Its results are limited by the quality of the recipe data and the detection rule
 - **Implied allergens:** Dish-name inferences may not apply to every recipe variation.
 - **Detailed recipe sampling:** The full source index is retained, but only selected recipes have their full ingredient details stored in the generated dataset.
 
-\<blockquote>   \<strong>Food allergy warning\</strong>
-
-An allergen not appearing in the results does not mean a dish is safe to eat.
-
-Anyone with a food allergy should always verify ingredients and potential cross-contamination directly with the manufacturer, cook or restaurant.
-
-\</blockquote>
+> **Food allergy warning**
+>
+> An allergen not appearing in the results does not mean a dish is safe to eat.
+>
+> Anyone with a food allergy should always verify ingredients and potential cross-contamination directly with the manufacturer, cook or restaurant.
 
 ---
 
 ## 🌐 Links
 
-\<p align="center">   \<a href="[https://benjaminalbert387.github.io/allergy-atlas/](https://benjaminalbert387.github.io/allergy-atlas/)">     \<strong>🌍 Live Website\</strong>   \</a>   \&nbsp; • \&nbsp;   \<a href="[https://github.com/BenjaminAlbert387/allergy-atlas](https://github.com/BenjaminAlbert387/allergy-atlas)">     \<strong>💻 GitHub Repository\</strong>   \</a>   \&nbsp; • \&nbsp;   \<a href="[https://github.com/BenjaminAlbert387](https://github.com/BenjaminAlbert387)">     \<strong>👨‍💻 Author Profile\</strong>   \</a> \</p>
+<p align="center">
+  <a href="https://benjaminalbert387.github.io/allergy-atlas/">
+    <strong>🌍 Live Website</strong>
+  </a>
+  &nbsp; • &nbsp;
+  <a href="https://github.com/BenjaminAlbert387/allergy-atlas">
+    <strong>💻 GitHub Repository</strong>
+  </a>
+  &nbsp; • &nbsp;
+  <a href="https://github.com/BenjaminAlbert387">
+    <strong>👨‍💻 Author Profile</strong>
+  </a>
+</p>
 
 ---
 
-\<p align="center">
-&#x20; \<strong>🥗 ALLERGY ATLAS\</strong>
-&#x20; \<br />
-&#x20; \<em>Explore food. Understand ingredients. Discover the world.\</em>
-\</p>
+<p align="center">
+  <strong>🥗 ALLERGY ATLAS</strong>
+  <br />
+  <em>Explore food. Understand ingredients. Discover the world.</em>
+</p>
 
 *Allergy Atlas is an independent software project. It is not affiliated with or endorsed by any food manufacturer, restaurant or allergy organisation.*
