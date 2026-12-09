@@ -54,7 +54,7 @@ b.al.sel{color:var(--acc);background:var(--accbg);border-radius:4px;padding:0 3p
 </style></head><body><div id="flagbar"></div><main>
 <div class="hd"><h1>Allergen Atlas</h1><label class="sw"><input type="checkbox" id="dm" aria-label="Dark mode"><span class="trk"><span class="knob"></span></span><span>Dark mode</span></label></div>
 <div class="mut">Type a dish, pick an allergen, and see how many recipes of that dish contain it.</div>
-<div class="note" id="note"> NOTE: Keyword matching can miss hidden ingredients. Never treat this as safety advice. Always ask the cook or restaurant. To use alternative data, run the pipeline and load its data.json below.</div>
+<div class="note" id="note"><b>Prototype with sample data.</b> These <span id="n"></span> recipes are hand-written placeholders, not scraped. The matching and filters are real, but the sources and percentages are not. Keyword matching can miss hidden ingredients, and lupin and sulphites are not covered. Never treat this as safety advice: always ask the cook or restaurant. To use real data, run the pipeline and load its data.json below.</div>
 <div class="row" style="align-items:center"><label class="chip" style="cursor:pointer">Load data.json<input id="f" type="file" accept=".json,application/json" hidden></label><span class="mut" id="ds">Showing built-in sample data</span></div>
 <div class="row"><input id="q" type="search" placeholder="Search a dish or recipe, e.g. pad thai or chocolate cake" aria-label="Search dish"><select id="c" aria-label="Country"><option value="">All countries</option></select></div>
 <div id="chips" role="group" aria-label="Allergens"></div>
