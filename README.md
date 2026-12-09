@@ -1,179 +1,312 @@
 # 🥗 Allergy Atlas
 
-**Explore food allergens across real-world recipes.**
+<p align="center">
+  <img src="https://img.shields.io/badge/FOOD-EXPLORATION-2D6A4F?style=for-the-badge" alt="Food Exploration" />
+  <img src="https://img.shields.io/badge/ALLERGEN-AWARENESS-DDA15E?style=for-the-badge" alt="Allergen Awareness" />
+  <img src="https://img.shields.io/badge/POWERED_BY-PYTHON-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Powered by Python" />
+</p>
 
-Allergy Atlas is a web-based tool that analyses recipe ingredient data to help users explore the presence of food allergens across different dishes and cuisines.
+<h3 align="center">Explore the world's cuisine. Discover what's inside.</h3>
 
-Search for a dish, select an allergen, and explore how frequently it appears across the recipes in the dataset. The project combines a Python data-processing pipeline with a lightweight, browser-based interface.
+<p align="center">
+  A data-driven platform exploring recipes, ingredients and food allergens across international cuisines.
+</p>
 
 <p align="center">
   <a href="https://benjaminalbert387.github.io/allergy-atlas/">
-    <strong>🌐 Visit Allergy Atlas</strong>
+    <img src="https://img.shields.io/badge/🌍_EXPLORE_ALLERGY_ATLAS-Visit_the_website-2D6A4F?style=for-the-badge" alt="Explore Allergy Atlas" />
   </a>
-  &nbsp;·&nbsp;
   <a href="https://github.com/BenjaminAlbert387/allergy-atlas">
-    <strong>💻 View Source Code</strong>
+    <img src="https://img.shields.io/badge/⌘_SOURCE_CODE-View_on_GitHub-343A40?style=for-the-badge" alt="Source Code" />
   </a>
 </p>
 
 ---
 
-## ✨ Features
+## 🌍 The project
 
-- **Dish Search** – Search for dishes and explore their associated allergen information.
-- **Allergen Filtering** – Investigate the presence of individual allergens across recipes.
-- **Recipe Analysis** – Automatically identify potential allergens from ingredient lists.
-- **Cuisine Exploration** – Organise and analyse recipes by their associated cuisines and countries.
-- **Source Attribution** – Retain recipe titles, original URLs and website information.
-- **Data Visualisation** – Explore allergen frequencies and recipe distributions using processed dataset statistics.
-- **Custom Dataset Loading** – Load an updated `data.json` dataset into the web application.
+Food connects cultures, but understanding what's in a dish isn't always straightforward.
 
-## 🔬 How It Works
+**Allergy Atlas** brings together recipe data from around the world and analyses ingredients to identify potential food allergens. Explore dishes by country, browse their recipes and investigate allergen patterns through an interactive web application.
 
-Allergy Atlas uses a data-processing pipeline to transform recipe information into a structured dataset that can be explored through the website.
+Built with Python, JavaScript and a structured recipe dataset, the project combines data collection, processing and visual exploration in one platform.
 
-The project has three main stages:
+---
 
-### 1. Recipe Data Collection
+## ✨ What can you do?
 
-Recipe information can be collected through two supported methods:
+<table>
+  <tr>
+    <td width="50%">
+      <h3>🔎 Discover dishes</h3>
+      Explore dishes from different countries and culinary traditions.
+    </td>
+    <td width="50%">
+      <h3>🍽️ Browse recipes</h3>
+      Access the complete indexed recipe collection for each dish.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <h3>🧪 Identify allergens</h3>
+      Analyse recipe ingredients against 14 regulated allergen categories.
+    </td>
+    <td width="50%">
+      <h3>📊 Explore statistics</h3>
+      Investigate allergen frequencies and combinations across the dataset.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <h3>🎨 Explore by country</h3>
+      Discover country-specific cuisine and flag-inspired website themes.
+    </td>
+    <td width="50%">
+      <h3>🔗 Trace recipe sources</h3>
+      Retain original recipe titles, references and source URLs where available.
+    </td>
+  </tr>
+</table>
 
-- **Web crawling:** The Python pipeline discovers recipe pages through website sitemaps and extracts structured recipe information using Schema.org JSON-LD.
-- **CSV importing:** Existing recipe datasets can be converted into the project's standard JSONL format.
+---
 
-The crawler checks website `robots.txt` rules, respects crawl delays and uses a minimum two-second interval between requests.
+## 🧬 The 14 allergens
 
-### 2. Allergen Detection
+Allergy Atlas uses a rule-based detection engine to identify the 14 UK/EU regulated food allergen categories.
 
-The ingredient analysis system uses Python regular expressions and keyword matching to identify potential allergens.
+|     | Allergen | Example ingredients |
+|:---:|---|---|
+| 🌿 | **Celery** | Celery, celeriac |
+| 🌾 | **Cereals containing gluten** | Wheat, barley, rye |
+| 🦐 | **Crustaceans** | Prawns, shrimp, crab |
+| 🥚 | **Eggs** | Eggs, mayonnaise |
+| 🐟 | **Fish** | Salmon, tuna, cod |
+| 🌱 | **Lupin** | Lupin, lupine, lupini |
+| 🥛 | **Milk** | Butter, cheese, cream, whey |
+| 🦪 | **Molluscs** | Mussels, oysters, squid |
+| 🟡 | **Mustard** | Mustard, Dijon |
+| 🥜 | **Peanuts** | Peanuts, groundnuts |
+| ⚪ | **Sesame** | Sesame seeds, tahini |
+| 🫘 | **Soya** | Tofu, miso, soybeans |
+| 🍇 | **Sulphur dioxide and sulphites** | Wine, dried fruit, preservatives |
+| 🌰 | **Tree nuts** | Almonds, walnuts, cashews |
 
-It includes detection rules for the 14 UK/EU regulated allergen categories:
+### How detection works
 
-- Celery
-- Cereals containing gluten
-- Crustaceans
-- Eggs
-- Fish
-- Lupin
-- Milk
-- Molluscs
-- Mustard
-- Peanuts
-- Sesame
-- Soya
-- Sulphur dioxide and sulphites
-- Tree nuts
+The detection engine combines regular expressions with ingredient-specific keyword rules.
 
-The detection system also includes exclusions for certain false-positive matches and recognition of selected free-from ingredient descriptions.
+It also includes:
 
-### 3. Dataset Generation
+- **False-positive exclusions** – Avoids selected incorrect matches, such as identifying coconut milk as dairy milk.
+- **Free-from recognition** – Recognises selected descriptions such as gluten-free, dairy-free and vegan.
+- **Ingredient-level matching** – Identifies which ingredient lines trigger allergen matches.
+- **Recipe-level aggregation** – Combines ingredient matches into recipe-level allergen results.
+- **Caching** – Reduces repeated processing of identical ingredient lines.
+- **Dish-based inference** – Certain allergens can be inferred from a dish name when they may be absent from the ingredient list.
 
-The pipeline processes the collected recipes and produces a structured `data.json` file.
+> **Important:** Allergen detection is rule-based, not machine learning. It identifies potential allergens from available recipe information and cannot guarantee food safety.
 
-During processing, it:
+---
 
-- Removes duplicate recipes.
-- Analyses ingredient lists for potential allergens.
-- Categorises recipes into specific dishes or broader food categories.
-- Groups relevant information by cuisine and country.
-- Calculates allergen-combination frequencies.
-- Retains representative recipes alongside their original source information.
+## ⚙️ Behind the scenes
 
-The resulting dataset is used by the web application to present searchable allergen information.
-
-## 🛠️ Technology Stack
-
-| Technology | Purpose |
-|---|---|
-| Python 3.9+ | Data collection and processing |
-| Regular Expressions | Ingredient and allergen detection |
-| JSON / JSONL | Recipe storage and dataset generation |
-| HTML | Web application structure |
-| JavaScript | Browser-side functionality |
-| CSS | User interface and styling |
-| GitHub Pages | Website hosting |
-
-The Python pipeline uses the standard library, without requiring additional third-party packages.
-
-## 📁 Project Structure
+Allergy Atlas uses a Python pipeline to turn recipe information into a structured dataset for the website.
 
 ```text
-allergy-atlas/
-│
-├── index.html       # Web application
-├── data.json        # Processed recipe and allergen dataset
-│
-├── allergens.py     # Allergen detection rules
-├── pipeline.py      # Recipe collection and data processing
-├── split_csv.py     # Utility for splitting large CSV files
-│
-└── README.md        # Project documentation
+RECIPE SOURCES          CSV DATASETS
+      │                      │
+      ▼                      ▼
+ WEB CRAWLER           CSV IMPORTER
+      │                      │
+      └──────────┬───────────┘
+                 ▼
+       RECIPE NORMALISATION
+                 │
+                 ▼
+        DUPLICATE HANDLING
+                 │
+                 ▼
+         ALLERGEN DETECTION
+                 │
+                 ▼
+         DISH CLASSIFICATION
+                 │
+                 ▼
+          DATASET BUILDER
+                 │
+                 ▼
+             data.json
+                 │
+                 ▼
+        ALLERGY ATLAS WEBSITE
 ```
 
-## ⚙️ Running Locally
+### 1. Collect
+
+Recipe information can enter the pipeline through two methods:
+
+**Web crawling**
+
+- Discovers recipe pages through website sitemaps.
+- Extracts structured `Schema.org Recipe` data from JSON-LD.
+- Retrieves recipe titles, ingredients and original URLs.
+- Checks `robots.txt` restrictions and respects crawl delays.
+- Enforces a minimum two-second interval between requests.
+- Skips URLs already present in the existing JSONL output.
+
+**CSV importing**
+
+- Imports existing recipe datasets.
+- Supports configurable column names.
+- Accepts JSON arrays or semicolon-separated ingredient lists.
+- Maps cuisine tags to countries using predefined mappings.
+
+### 2. Process
+
+Collected recipes are normalised and analysed.
+
+The pipeline:
+
+- Removes duplicate recipes using URLs or titles.
+- Filters recipes with insufficient ingredient information.
+- Matches recipes against predefined dish patterns.
+- Assigns unmatched recipes to broader food categories.
+- Detects potential allergens in ingredient lists.
+- Calculates allergen-combination frequencies.
+- Associates cuisine tags with countries.
+- Groups smaller country-specific categories where appropriate.
+
+### 3. Preserve the recipe collection
+
+A key feature of the pipeline is the separation of the complete recipe index from detailed recipe records.
+
+| Dataset field | What it stores |
+|---|---|
+| `src` | The complete list of accepted recipe source entries, including titles, references and allergen masks. |
+| `recipes` | A smaller selection of detailed recipe records containing full available ingredient lists and ingredient-level allergen masks. |
+
+The complete `src` index is not restricted by the detailed recipe sampling limits.
+
+The `recipes` field uses reservoir sampling to retain a smaller selection of detailed records. This keeps the generated dataset more manageable while preserving the complete indexed recipe collection.
+
+### 4. Generate
+
+The pipeline exports the processed information into `data.json`.
+
+The dataset includes:
+
+| Field | Description |
+|---|---|
+| `generated` | Dataset generation timestamp |
+| `note` | Optional dataset metadata |
+| `allergens` | Supported allergen categories |
+| `dishes` | Dish and food-category collections |
+| `countries` | Country-level allergen-combination statistics |
+| `urlTemplate` | Optional template for reconstructing compact recipe URLs |
+
+---
+
+## 🛠️ Technology
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white" alt="HTML5" />
+  <img src="https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white" alt="CSS3" />
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript" />
+  <img src="https://img.shields.io/badge/JSON-000000?style=flat-square&logo=json&logoColor=white" alt="JSON" />
+  <img src="https://img.shields.io/badge/GitHub_Pages-222222?style=flat-square&logo=githubpages&logoColor=white" alt="GitHub Pages" />
+</p>
+
+| Technology | Role |
+|---|---|
+| **Python 3.9+** | Recipe collection and data processing |
+| **Regular Expressions** | Ingredient matching and allergen detection |
+| **HTML5** | Application structure |
+| **CSS3** | Styling and responsive layout |
+| **JavaScript** | Search, filtering and dataset interaction |
+| **JSON / JSONL** | Dataset storage and intermediate processing |
+| **GitHub Pages** | Static website hosting |
+
+The Python pipeline uses the standard library and does not require third-party Python packages.
+
+---
+
+## 🚀 Run it locally
 
 ### Requirements
 
 - Python 3.9 or later
+- Git
 - A modern web browser
 
-### 1. Clone the repository
+**1. Clone the repository**
 
 ```bash
 git clone https://github.com/BenjaminAlbert387/allergy-atlas.git
 cd allergy-atlas
 ```
 
-### 2. Run the website
-
-Open `index.html` in your browser.
-
-The application can also be served locally using Python:
+**2. Start a local server**
 
 ```bash
 python -m http.server 8000
 ```
 
-Then visit:
+**3. Open the website**
+
+Visit:
 
 ```text
 http://localhost:8000
 ```
 
-### 3. Load the dataset
+Load `data.json` using the website's dataset-loading functionality.
 
-Use the application's dataset-loading functionality to load `data.json` and explore the processed recipe information.
+---
 
-## 🐍 Data Pipeline
+## 🐍 Using the pipeline
 
-The pipeline supports three main operations.
+### Web crawling
 
-### Collect recipes from websites
+Create a `sites.txt` file containing the domains to crawl:
 
-Create a `sites.txt` file containing the domains you want to process, one per line.
+```text
+example.com
+another-example.com
+```
+
+Run the crawler:
+
+```bash
+python pipeline.py crawl sites.txt recipes.jsonl
+```
+
+Optional per-site limit:
 
 ```bash
 python pipeline.py crawl sites.txt recipes.jsonl --per-site 200
 ```
 
-The crawler discovers candidate recipe pages through sitemaps and extracts their structured ingredient information.
+The default maximum is 200 candidate recipe pages per website.
 
-### Import an existing CSV dataset
+### CSV importing
+
+Import an existing dataset:
 
 ```bash
 python pipeline.py from-csv recipes.csv recipes.jsonl
 ```
 
-The default CSV columns are:
+Default column names:
 
-- `title`
-- `ingredients`
-- `link`
-- `tags`
+| Argument | Default |
+|---|---|
+| `--title` | `title` |
+| `--ingredients` | `ingredients` |
+| `--url` | `link` |
+| `--tags` | `tags` |
 
-The ingredients and tags can be supplied as JSON arrays. Ingredient values can also be semicolon-separated.
-
-Column names can be customised:
+Custom column names:
 
 ```bash
 python pipeline.py from-csv recipes.csv recipes.jsonl \
@@ -183,61 +316,100 @@ python pipeline.py from-csv recipes.csv recipes.jsonl \
   --tags tags
 ```
 
-### Generate the processed dataset
+An optional URL template can reconstruct recipe links using `{slug}` and `{id}` placeholders:
+
+```bash
+python pipeline.py from-csv recipes.csv recipes.jsonl \
+  --url-template "https://www.food.com/recipe/{slug}-{id}"
+```
+
+### Build the dataset
 
 ```bash
 python pipeline.py build recipes.jsonl data.json
 ```
 
-Optional parameters allow you to customise the dataset generation process:
+#### Configuration options
 
-| Parameter | Default | Description |
+| Argument | Default | Description |
 |---|---:|---|
-| `--min` | 3 | Minimum number of recipes required per group |
-| `--cap` | 30 | Maximum representative recipes retained per specific dish |
-| `--min-country` | 100 | Minimum recipes required for a country grouping |
-| `--generic-cap` | 10 | Maximum representative recipes for generic categories |
-| `--split-min` | 150 | Minimum size for keeping a separate country-specific category |
-| `--note` | Empty | Additional dataset metadata |
+| `--min` | `1` | Minimum recipes required to retain a group |
+| `--cap` | `12` | Maximum detailed records per specific dish |
+| `--min-country` | `100` | Minimum recipes required for a country-level statistics entry |
+| `--generic-cap` | `6` | Maximum detailed records per generic category |
+| `--split-min` | `150` | Minimum size for a country-specific generic category to remain separate |
+| `--note` | Empty | Optional dataset metadata |
 
-Example:
+For example:
 
 ```bash
-python pipeline.py build recipes.jsonl data.json --min 5 --cap 30
+python pipeline.py build recipes.jsonl data.json --min 3 --cap 20
 ```
 
-The generated dataset can then be loaded into the website.
-
-## ⚠️ Important Limitations
-
-Allergy Atlas is an exploratory data-analysis project, **not a medical tool or food-safety certification system**.
-
-- Allergen detection relies on keyword matching rather than laboratory testing or advanced ingredient interpretation.
-- Some allergens may be present under alternative names or within ingredients that are not explicitly identified.
-- Recipes may not reflect the exact ingredients used by restaurants or individual cooks.
-- Recipe datasets may contain incomplete or inconsistent ingredient information.
-- The presence or absence of an allergen in the analysed dataset does not establish whether a particular meal is safe.
-
-**Always check ingredient information directly with the manufacturer, cook or restaurant before consuming food if you have an allergy.**
-
-## 🚀 Deployment
-
-The frontend is hosted using GitHub Pages:
-
-**https://benjaminalbert387.github.io/allergy-atlas/**
-
-The application is designed to work in the browser using a generated JSON dataset, with Python handling the more resource-intensive collection and processing stages separately.
-
-## 👨‍💻 Author
-
-**Benjamin Albert**
-
-Computer Science student interested in software engineering, data processing and practical applications of technology.
-
-- GitHub: [@BenjaminAlbert387](https://github.com/BenjaminAlbert387)
-- Project: [Allergy Atlas](https://github.com/BenjaminAlbert387/allergy-atlas)
-- Live Website: [benjaminalbert387.github.io/allergy-atlas](https://benjaminalbert387.github.io/allergy-atlas/)
+**Note:** Increasing `--cap` or `--generic-cap` increases the number of detailed recipe records retained. These options do not limit the complete source index stored in `src`.
 
 ---
+
+## 📁 Project structure
+
+```text
+allergy-atlas/
+│
+├── index.html       # Main web application
+├── data.json        # Generated recipe and allergen dataset
+│
+├── allergens.py     # Allergen detection engine
+├── pipeline.py      # Recipe collection and processing
+├── split_csv.py     # CSV dataset utility
+│
+└── README.md        # Project documentation
+```
+
+---
+
+## ⚠️ Limitations and food safety
+
+Allergy Atlas is an exploratory data tool, not a food-safety certification system.
+
+Its results are limited by the quality of the recipe data and the detection rules.
+
+- **Keyword matching:** Ingredient descriptions can be ambiguous or use unexpected terminology.
+- **Missing information:** Recipe sources may omit ingredients or components.
+- **Recipe variations:** Ingredients differ between versions, restaurants and manufacturers.
+- **Cross-contamination:** The dataset cannot determine whether food has been exposed to allergens during preparation.
+- **Implied allergens:** Dish-name inferences may not apply to every recipe variation.
+- **Detailed recipe sampling:** The full source index is retained, but only selected recipes have their full ingredient details stored in the generated dataset.
+
+> **Food allergy warning**
+>
+> An allergen not appearing in the results does not mean a dish is safe to eat.
+>
+> Anyone with a food allergy should always verify ingredients and potential cross-contamination directly with the manufacturer, cook or restaurant.
+
+---
+
+## 🌐 Links
+
+<p align="center">
+  <a href="https://benjaminalbert387.github.io/allergy-atlas/">
+    <strong>🌍 Live Website</strong>
+  </a>
+  &nbsp; • &nbsp;
+  <a href="https://github.com/BenjaminAlbert387/allergy-atlas">
+    <strong>💻 GitHub Repository</strong>
+  </a>
+  &nbsp; • &nbsp;
+  <a href="https://github.com/BenjaminAlbert387">
+    <strong>👨‍💻 Author Profile</strong>
+  </a>
+</p>
+
+---
+
+<p align="center">
+  <strong>🥗 ALLERGY ATLAS</strong>
+  <br />
+  <em>Explore food. Understand ingredients. Discover the world.</em>
+</p>
 
 *Allergy Atlas is an independent software project. It is not affiliated with or endorsed by any food manufacturer, restaurant or allergy organisation.*
